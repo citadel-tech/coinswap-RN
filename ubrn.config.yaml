@@ -1,0 +1,30 @@
+rust:
+  repo: https://github.com/citadel-tech/coinswap-ffi
+  branch: main
+  manifestPath: ffi-commons/Cargo.toml
+
+bindings:
+  outDir: ./src/generated
+  uniffiToml: rust_modules/coinswap-ffi/ffi-commons/uniffi.toml
+
+android:
+  targets:
+    - arm64-v8a
+    - armeabi-v7a
+    - x86_64
+  apiLevel: 24
+  jniLibs: src/main/jniLibs
+
+ios:
+  targets:
+    - aarch64-apple-ios
+    - aarch64-apple-ios-sim
+    - x86_64-apple-ios
+
+turboModule:
+  outDir: ./cpp
+  tsDir: ./src
+
+# Protect hand-written files from being overwritten by `ubrn generate`
+noOverwrite:
+  - src/index.ts
